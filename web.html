@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web India - Professional Website Design @ ₹399</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { DEFAULT: '#C5A059', light: '#DCC287', dark: '#A68545' },
+                        natural: { 50: '#F9F8F6', 100: '#F2EFE9', 900: '#2A2A2A' }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadein {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bellRing {
+            0% { transform: rotate(0); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-14deg); }
+            30% { transform: rotate(10deg); }
+            40% { transform: rotate(-10deg); }
+            50% { transform: rotate(6deg); }
+            60% { transform: rotate(-6deg); }
+            70% { transform: rotate(2deg); }
+            80% { transform: rotate(-2deg); }
+            100% { transform: rotate(0); }
+        }
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes countUp {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-fadein { animation: fadein 1s ease-out forwards; }
+        .animate-fadein-delay1 { animation: fadein 1s ease-out 0.2s forwards; opacity: 0; }
+        .animate-fadein-delay2 { animation: fadein 1s ease-out 0.4s forwards; opacity: 0; }
+        .animate-fadein-delay3 { animation: fadein 1s ease-out 0.6s forwards; opacity: 0; }
+        .bell-ring { animation: bellRing 0.8s ease-in-out; }
+        .pulse-badge { animation: pulseBadge 2s ease-in-out infinite; }
+        .slide-down { animation: slideDown 0.3s ease-out forwards; }
+        .slide-up { animation: slideUp 0.4s ease-out forwards; }
+        .count-up { animation: countUp 0.5s ease-out forwards; }
+        .modal-overlay {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-content {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .btn-fill {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-fill::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #C5A059;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 300ms ease;
+            z-index: -1;
+        }
+        .btn-fill:hover::before {
+            transform: scaleX(1);
+        }
+        .request-item {
+            transition: all 300ms ease;
+        }
+        .request-item:hover {
+            background: #F9F8F6;
+        }
+        html { scroll-behavior: smooth; }
+        ::selection { background: rgba(197,160,89,0.3); }
+    </style>
+</head>
+<body class="font-sans text-natural-900 bg-white">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-20 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8 h-full flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-natural-900 flex items-center justify-center">
+                    <span class="text-white font-semibold text-sm">WI</span>
+                </div>
+                <div>
+                    <span class="text-base font-medium tracking-tight">Web India</span>
+                    <span class="block text-[9px] uppercase tracking-[0.15em] text-gray-400 font-light">Design Studio</span>
+                </div>
+            </a>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#home" class="text-xs uppercase tracking-widest font-normal text-natural-900 hover:text-gold transition-colors duration-300">Home</a>
+                <a href="#services" class="text-xs uppercase tracking-widest font-normal text-gray-500 hover:text-gold transition-colors duration-300">Services</a>
+                <a href="#portfolio" class="text-xs uppercase tracking-widest font-normal text-gray-500 hover:text-gold transition-colors duration-300">Portfolio</a>
+                <a href="#pricing" class="text-xs uppercase tracking-widest font-normal text-gray-500 hover:text-gold transition-colors duration-300">Pricing</a>
+                <a href="#contact" class="text-xs uppercase tracking-widest font-normal text-gray-500 hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+            <!-- Right Side: Bell + CTA -->
+            <div class="flex items-center gap-4">
+                <!-- BELL ICON -->
+                <button id="bellBtn" onclick="toggleBellPanel()" class="relative p-2 rounded-full hover:bg-natural-50 transition-colors duration-300" title="Client Requests">
+                    <iconify-icon icon="mdi:bell-outline" width="22" class="text-natural-900"></iconify-icon>
+                    <span id="bellBadge" class="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center pulse-badge">0</span>
+                </button>
+                <a href="#contact" class="hidden md:inline-block btn-fill bg-natural-900 text-white text-xs uppercase tracking-widest font-medium px-6 py-3 hover:text-white transition-colors duration-300">
+                    Get Started
+                </a>
+                <!-- Mobile Menu -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                    <iconify-icon icon="mdi:menu" width="24" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-white hidden flex-col items-center justify-center gap-8" style="display:none;">
+        <a href="#home" onclick="toggleMobileMenu()" class="text-lg uppercase tracking-widest font-light">Home</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="text-lg uppercase tracking-widest font-light text-gray-500">Services</a>
+        <a href="#portfolio" onclick="toggleMobileMenu()" class="text-lg uppercase tracking-widest font-light text-gray-500">Portfolio</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="text-lg uppercase tracking-widest font-light text-gray-500">Pricing</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="text-lg uppercase tracking-widest font-light text-gray-500">Contact</a>
+        <a href="https://wa.me/918000765448" class="btn-fill bg-natural-900 text-white text-xs uppercase tracking-widest font-medium px-8 py-3 mt-4 hover:text-white">WhatsApp Us</a>
+    </div>
+
+    <!-- BELL PANEL (Client Requests) -->
+    <div id="bellPanel" class="fixed top-20 right-4 md:right-8 w-80 md:w-96 bg-white rounded-lg shadow-xl border border-gray-100 z-50 hidden overflow-hidden" style="display:none;">
+        <div class="slide-down">
+            <!-- Header -->
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <iconify-icon icon="mdi:bell-ring" width="18" class="text-gold"></iconify-icon>
+                    <span class="text-sm font-medium">Client Requests</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="panelCount" class="text-[10px] uppercase tracking-widest text-gray-400">0 new</span>
+                    <button onclick="clearAllRequests()" class="text-[10px] uppercase tracking-widest text-gold hover:text-gold-dark transition-colors">Clear All</button>
+                </div>
+            </div>
+            <!-- Request List -->
+            <div id="requestList" class="max-h-80 overflow-y-auto">
+                <!-- Empty State -->
+                <div id="emptyState" class="px-5 py-10 text-center">
+                    <iconify-icon icon="mdi:bell-off-outline" width="40" class="text-gray-300 mb-3"></iconify-icon>
+                    <p class="text-sm text-gray-400 font-light">No new requests yet</p>
+                    <p class="text-[11px] text-gray-300 mt-1">Client requests will appear here</p>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="px-5 py-3 border-t border-gray-50 bg-natural-50">
+                <button onclick="openRequestModal()" class="w-full text-center text-[11px] uppercase tracking-widest text-gold hover:text-gold-dark transition-colors font-medium">
+                    + Submit New Request
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUEST MODAL -->
+    <div id="requestModal" class="modal-overlay fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4 invisible opacity-0">
+        <div class="modal-content bg-white rounded-lg w-full max-w-md shadow-2xl transform scale-95 opacity-0">
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-lg font-medium">New Request</h3>
+                    <p class="text-[11px] text-gray-400 mt-0.5">Tell us about your project</p>
+                </div>
+                <button onclick="closeRequestModal()" class="p-1 hover:bg-natural-50 rounded-full transition-colors">
+                    <iconify-icon icon="mdi:close" width="20" class="text-gray-400"></iconify-icon>
+                </button>
+            </div>
+            <!-- Form -->
+            <form id="requestForm" onsubmit="submitRequest(event)" class="px-6 py-5 space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-1.5 font-medium">Your Name *</label>
+                    <input type="text" id="reqName" required placeholder="Enter your name" class="w-full px-4 py-3 text-sm border border-gray-200 rounded focus:outline-none focus:border-gold transition-colors duration-300">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-1.5 font-medium">Phone / WhatsApp *</label>
+                    <input type="tel" id="reqPhone" required placeholder="Your contact number" class="w-full px-4 py-3 text-sm border border-gray-200 rounded focus:outline-none focus:border-gold transition-colors duration-300">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-1.5 font-medium">Website Type *</label>
+                    <select id="reqType" required class="w-full px-4 py-3 text-sm border border-gray-200 rounded focus:outline-none focus:border-gold transition-colors duration-300 text-gray-500">
+                        <option value="">Select type</option>
+                        <option>Business Website</option>
+                        <option>Portfolio Website</option>
+                        <option>E-Commerce Website</option>
+                        <option>Landing Page</option>
+                        <option>Blog Website</option>
+                        <option>Restaurant Website</option>
+                        <option>Real Estate Website</option>
+                        <option>Education Website</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-1.5 font-medium">Describe Your Needs</label>
+                    <textarea id="reqDesc" rows="3" placeholder="Tell us briefly about your project..." class="w-full px-4 py-3 text-sm border border-gray-200 rounded focus:outline-none focus:border-gold transition-colors duration-300 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-natural-900 text-white text-xs uppercase tracking-widest font-medium py-3.5 rounded hover:bg-gold transition-colors duration-300">
+                    Submit Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[70] transform translate-y-20 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-natural-900 text-white px-5 py-3 rounded-lg shadow-xl flex items-center gap-3">
+            <iconify-icon icon="mdi:check-circle" width="20" class="text-gold"></iconify-icon>
+            <span id="toastMsg" class="text-sm font-light">Request submitted!</span>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen pt-20 flex items-center relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23000000&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="order-2 md:order-1">
+                    <div class="animate-fadein">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-gold/5 text-[11px] uppercase tracking-widest text-gold-dark font-medium mb-8">
+                            <iconify-icon icon="mdi:map-marker" width="14"></iconify-icon>
+                            Sri Ganganagar, Rajasthan
+                        </span>
+                    </div>
+                    <h1 class="animate-fadein-delay1 font-serif text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.1] tracking-tight mb-6">
+                        Professional<br>
+                        <span class="text-gold">Website Design</span><br>
+                        <span class="text-gray-400 font-light italic text-3xl md:text-4xl lg:text-5xl">just ₹399</span>
+                    </h1>
+                    <p class="animate-fadein-delay2 text-gray-500 font-light text-base leading-relaxed mb-8 max-w-md">
+                        We create stunning, modern websites for your business. Affordable, fast, and professional — serving clients across India.
+                    </p>
+                    <div class="animate-fadein-delay3 flex flex-wrap gap-4">
+                        <a href="https://wa.me/918000765448?text=Hi%20Web%20India%2C%20I%20want%20to%20create%20a%20website" class="btn-fill bg-natural-900 text-white text-xs uppercase tracking-widest font-medium px-8 py-4 inline-flex items-center gap-2 hover:text-white transition-colors duration-300">
+                            <iconify-icon icon="mdi:whatsapp" width="18"></iconify-icon>
+                            WhatsApp Now
+                        </a>
+                        <a href="#services" class="border border-natural-900 text-natural-900 text-xs uppercase tracking-widest font-medium px-8 py-4 inline-flex items-center gap-2 hover:bg-natural-900 hover:text-white transition-all duration-300">
+                            View Services
+                            <iconify-icon icon="mdi:arrow-right" width="16"></iconify-icon>
+                        </a>
+                    </div>
+                    <!-- Stats -->
+                    <div class="animate-fadein-delay3 flex gap-10 mt-12 pt-8 border-t border-gray-100">
+                        <div>
+                            <span class="text-2xl md:text-3xl font-serif font-medium">50+</span>
+                            <span class="block text-[11px] uppercase tracking-widest text-gray-400 mt-1">Websites Made</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl md:text-3xl font-serif font-medium">100%</span>
+                            <span class="block text-[11px] uppercase tracking-widest text-gray-400 mt-1">Satisfaction</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl md:text-3xl font-serif font-medium">24hr</span>
+                            <span class="block text-[11px] uppercase tracking-widest text-gray-400 mt-1">Delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Image -->
+                <div class="order-1 md:order-2 animate-fadein">
+                    <div class="relative">
+                        <div class="aspect-[4/5] rounded-sm overflow-hidden">
+                            <img src="https://picsum.photos/seed/webindia-hero/800/1000.jpg" alt="Web Design" class="w-full h-full object-cover filter grayscale-[30%]">
+                        </div>
+                        <!-- Floating Card -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-5 rounded-lg shadow-xl border border-gray-100 max-w-[220px]">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                <span class="text-[11px] uppercase tracking-widest text-gray-400">Starting at</span>
+                            </div>
+                            <span class="text-3xl font-serif font-medium text-gold">₹399</span>
+                            <span class="block text-[11px] text-gray-400 mt-1">Professional Website</span>
+                        </div>
+                        <!-- Gold Accent Line -->
+                        <div class="absolute -top-4 -right-4 w-24 h-24 border-t border-r border-gold/40"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 md:py-32 bg-natural-50">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <span class="text-[11px] uppercase tracking-widest text-gold font-medium">What We Do</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight mt-3">Our Services</h2>
+                <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
+            </div>
+            <!-- Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:monitor-dashboard" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">Business Website</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Complete business website with all pages, contact form, and responsive design for all devices.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹399</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:shopping" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">E-Commerce Website</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Online store with product catalog, cart, payment integration, and order management system.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹999</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:briefcase-outline" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">Portfolio Website</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Showcase your work beautifully with gallery sections, about page, and smooth animations.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹399</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:food-fork-drink" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">Restaurant Website</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">Menu display, online ordering, table reservation, and restaurant branding website.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹499</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+                <!-- Service 5 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:school-outline" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">Education Website</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">School, college, or coaching website with course details, gallery, and admission form.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹499</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+                <!-- Service 6 -->
+                <div class="group bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+                        <iconify-icon icon="mdi:rocket-launch-outline" width="26" class="text-gold"></iconify-icon>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium mb-3">Landing Page</h3>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed">High-converting landing pages for products, services, events, or promotional campaigns.</p>
+                    <div class="mt-5 pt-5 border-t border-gray-50">
+                        <span class="text-gold font-medium text-sm">₹299</span>
+                        <span class="text-[11px] text-gray-400 ml-1">onwards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-24 md:py-32">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[11px] uppercase tracking-widest text-gold font-medium">Our Work</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight mt-3">Recent Projects</h2>
+                <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio1/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Business</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Business Portal</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio2/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">E-Commerce</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Online Store</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio3/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Restaurant</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Food & Dining</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio4/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Portfolio</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Creative Portfolio</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio5/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Education</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Coaching Institute</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-sm cursor-pointer">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="https://picsum.photos/seed/webportfolio6/600/450.jpg" alt="Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-light">Real Estate</span>
+                            <h4 class="text-white font-serif text-lg mt-1">Property Portal</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-24 md:py-32 bg-natural-50">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <span class="text-[11px] uppercase tracking-widest text-gold font-medium">Affordable Plans</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight mt-3">Simple Pricing</h2>
+                <div class="w-16 h-px bg-gold mx-auto mt-6"></div>
+                <p class="text-sm text-gray-500 font-light mt-4 max-w-md mx-auto">No hidden charges. What you see is what you pay.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <!-- Basic -->
+                <div class="bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 font-medium">Basic</span>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-serif font-medium">₹399</span>
+                        <span class="text-sm text-gray-400 font-light ml-1">one-time</span>
+                    </div>
+                    <div class="w-12 h-px bg-gray-200 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            1-3 Pages
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Mobile Responsive
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            WhatsApp Button
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Contact Form
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-400">
+                            <iconify-icon icon="mdi:close" width="16" class="text-gray-300"></iconify-icon>
+                            SEO Optimization
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/918000765448?text=Hi%2C%20I%20want%20Basic%20Plan%20%28%E2%82%B9399%29" class="block text-center border border-natural-900 text-natural-900 text-xs uppercase tracking-widest font-medium py-3 hover:bg-natural-900 hover:text-white transition-all duration-300">Choose Plan</a>
+                </div>
+                <!-- Standard (Popular) -->
+                <div class="bg-natural-900 p-8 rounded-sm text-white relative transform md:-translate-y-3 shadow-2xl">
+                    <div class="absolute top-0 right-0 bg-gold text-natural-900 text-[10px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-bl">Popular</div>
+                    <span class="text-[11px] uppercase tracking-widest text-gold-light font-medium">Standard</span>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-serif font-medium">₹699</span>
+                        <span class="text-sm text-gray-400 font-light ml-1">one-time</span>
+                    </div>
+                    <div class="w-12 h-px bg-gold/30 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-300">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            5-7 Pages
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-300">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Mobile Responsive
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-300">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            WhatsApp + Call Button
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-300">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Contact + Enquiry Form
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-300">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            SEO Optimization
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/918000765448?text=Hi%2C%20I%20want%20Standard%20Plan%20%28%E2%82%B9699%29" class="block text-center bg-gold text-natural-900 text-xs uppercase tracking-widest font-bold py-3 hover:bg-gold-light transition-colors duration-300">Choose Plan</a>
+                </div>
+                <!-- Premium -->
+                <div class="bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 font-medium">Premium</span>
+                    <div class="mt-4 mb-6">
+                        <span class="text-4xl font-serif font-medium">₹999</span>
+                        <span class="text-sm text-gray-400 font-light ml-1">one-time</span>
+                    </div>
+                    <div class="w-12 h-px bg-gray-200 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Unlimited Pages
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Full Responsive Design
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            All Social Integration
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            Advanced Forms
+                        </li>
+                        <li class="flex items-center gap-2 text-sm font-light text-gray-600">
+                            <iconify-icon icon="mdi:check" width="16" class="text-gold"></iconify-icon>
+                            SEO + Google Setup
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/918000765448?text=Hi%2C%20I%20want%20Premium%20Plan%20%28%E2%82%B9999%29" class="block text-center border border-natural-900 text-natural-900 text-xs uppercase tracking-widest font-medium py-3 hover:bg-natural-900 hover:text-white transition-all duration-300">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-24 md:py-32">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-gold font-medium">Why Choose Us</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight mt-3 mb-8">We Build Websites<br>That <span class="italic text-gray-400">Actually Work</span></h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="mdi:lightning-bolt" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium mb-1">Fast Delivery</h4>
+                                <p class="text-sm text-gray-500 font-light leading-relaxed">Get your website ready within 24 hours. No long waiting periods.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="mdi:cellphone" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium mb-1">Mobile Friendly</h4>
+                                <p class="text-sm text-gray-500 font-light leading-relaxed">Every website is perfectly optimized for mobile, tablet, and desktop.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="mdi:currency-inr" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium mb-1">Affordable Pricing</h4>
+                                <p class="text-sm text-gray-500 font-light leading-relaxed">Starting at just ₹399 — cheapest professional website design in India.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <iconify-icon icon="mdi:headset" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium mb-1">24/7 Support</h4>
+                                <p class="text-sm text-gray-500 font-light leading-relaxed">Direct WhatsApp support. We're always available to help you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-sm overflow-hidden">
+                        <img src="https://picsum.photos/seed/webindia-why/700/700.jpg" alt="Why Choose Us" class="w-full h-full object-cover filter grayscale-[20%]">
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 border-b border-l border-gold/40"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 md:py-32 bg-natural-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Left Info -->
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-gold font-medium">Get In Touch</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight mt-3 mb-8">Let's Build Your<br><span class="italic text-gray-400">Dream Website</span></h2>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed mb-10 max-w-sm">Ready to take your business online? Contact us now and get your website designed at just ₹399.</p>
+
+                    <div class="space-y-6">
+                        <a href="tel:8000765448" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
+                                <iconify-icon icon="mdi:phone" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-gray-500">Phone</span>
+                                <span class="text-sm font-light">8000765448</span>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/918000765448" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
+                                <iconify-icon icon="mdi:whatsapp" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-gray-500">WhatsApp</span>
+                                <span class="text-sm font-light">8000765448</span>
+                            </div>
+                        </a>
+                        <a href="mailto:webdesignindia24@gmail.com" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
+                                <iconify-icon icon="mdi:email-outline" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-gray-500">Email</span>
+                                <span class="text-sm font-light">webdesignindia24@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/web_designindia24?igsh=bWFrbTRqaHBndW12" target="_blank" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
+                                <iconify-icon icon="mdi:instagram" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-gray-500">Instagram</span>
+                                <span class="text-sm font-light">@web_designindia24</span>
+                            </div>
+                        </a>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center">
+                                <iconify-icon icon="mdi:map-marker-outline" width="20" class="text-gold"></iconify-icon>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-gray-500">Location</span>
+                                <span class="text-sm font-light">Sri Ganganagar, Rajasthan - 335002</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Form -->
+                <div>
+                    <form id="contactForm" onsubmit="submitContact(event)" class="bg-white/5 backdrop-blur-sm border border-gray-800 rounded-sm p-8 space-y-5">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-2 font-medium">Your Name *</label>
+                            <input type="text" id="contactName" required placeholder="Enter your name" class="w-full bg-transparent border-b border-gray-700 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors duration-300 placeholder:text-gray-600">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-2 font-medium">Phone Number *</label>
+                            <input type="tel" id="contactPhone" required placeholder="Your phone number" class="w-full bg-transparent border-b border-gray-700 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors duration-300 placeholder:text-gray-600">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-2 font-medium">Website Type</label>
+                            <select id="contactType" class="w-full bg-transparent border-b border-gray-700 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors duration-300 text-gray-400">
+                                <option value="" class="bg-natural-900">Select type</option>
+                                <option class="bg-natural-900">Business Website</option>
+                                <option class="bg-natural-900">Portfolio Website</option>
+                                <option class="bg-natural-900">E-Commerce Website</option>
+                                <option class="bg-natural-900">Landing Page</option>
+                                <option class="bg-natural-900">Restaurant Website</option>
+                                <option class="bg-natural-900">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-widest text-gray-400 mb-2 font-medium">Message</label>
+                            <textarea id="contactMsg" rows="3" placeholder="Describe your project..." class="w-full bg-transparent border-b border-gray-700 py-3 text-sm font-light focus:outline-none focus:border-gold transition-colors duration-300 resize-none placeholder:text-gray-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold text-natural-900 text-xs uppercase tracking-widest font-bold py-4 hover:bg-gold-light transition-colors duration-300 mt-2">
+                            Send Message
+                        </button>
+                        <p class="text-center text-[11px] text-gray-600">Or directly WhatsApp us — it's faster!</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-natural-900 border-t border-gray-800 py-12">
+        <div class="max-w-screen-xl mx-auto px-4 md:px-8">
+            <div class="grid md:grid-cols-3 gap-10 mb-10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+                            <span class="text-white font-semibold text-xs">WI</span>
+                        </div>
+                        <span class="text-white font-medium">Web India</span>
+                    </div>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed max-w-xs">Affordable professional website design from Sri Ganganagar, Rajasthan. Trusted by 50+ businesses across India.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 font-medium mb-4 block">Quick Links</span>
+                    <div class="space-y-3">
+                        <a href="#home" class="block text-sm text-gray-500 font-light hover:text-gold transition-colors">Home</a>
+                        <a href="#services" class="block text-sm text-gray-500 font-light hover:text-gold transition-colors">Services</a>
+                        <a href="#portfolio" class="block text-sm text-gray-500 font-light hover:text-gold transition-colors">Portfolio</a>
+                        <a href="#pricing" class="block text-sm text-gray-500 font-light hover:text-gold transition-colors">Pricing</a>
+                        <a href="#contact" class="block text-sm text-gray-500 font-light hover:text-gold transition-colors">Contact</a>
+                    </div>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-gray-400 font-medium mb-4 block">Contact Info</span>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-500 font-light flex items-center gap-2">
+                            <iconify-icon icon="mdi:phone" width="14" class="text-gold"></iconify-icon>
+                            8000765448
+                        </p>
+                        <p class="text-sm text-gray-500 font-light flex items-center gap-2">
+                            <iconify-icon icon="mdi:email-outline" width="14" class="text-gold"></iconify-icon>
+                            webdesignindia24@gmail.com
+                        </p>
+                        <p class="text-sm text-gray-500 font-light flex items-center gap-2">
+                            <iconify-icon icon="mdi:map-marker" width="14" class="text-gold"></iconify-icon>
+                            Sri Ganganagar, Rajasthan 335002
+                        </p>
+                    </div>
+                    <div class="flex gap-3 mt-5">
+                        <a href="https://wa.me/918000765448" class="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-gold hover:bg-gold/10 transition-all duration-300">
+                            <iconify-icon icon="mdi:whatsapp" width="16" class="text-gray-400"></iconify-icon>
+                        </a>
+                        <a href="https://www.instagram.com/web_designindia24?igsh=bWFrbTRqaHBndW12" target="_blank" class="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-gold hover:bg-gold/10 transition-all duration-300">
+                            <iconify-icon icon="mdi:instagram" width="16" class="text-gray-400"></iconify-icon>
+                        </a>
+                        <a href="mailto:webdesignindia24@gmail.com" class="w-9 h-9 rounded-full border border-gray-700 flex items-center justify-center hover:border-gold hover:bg-gold/10 transition-all duration-300">
+                            <iconify-icon icon="mdi:email-outline" width="16" class="text-gray-400"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-[11px] text-gray-600 font-light">© 2025 Web India. All rights reserved.</p>
+                <p class="text-[11px] text-gray-600 font-light">Made with <iconify-icon icon="mdi:heart" width="12" class="text-gold inline"></iconify-icon> in Sri Ganganagar, Rajasthan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/918000765448?text=Hi%20Web%20India%2C%20I%20want%20to%20create%20a%20website" target="_blank" class="fixed bottom-6 left-6 z-40 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-xl hover:bg-green-600 hover:scale-110 transition-all duration-300 group">
+        <iconify-icon icon="mdi:whatsapp" width="28" class="text-white"></iconify-icon>
+        <span class="absolute left-full ml-3 bg-white text-natural-900 text-xs font-medium px-3 py-2 rounded-lg shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            Chat with us!
+        </span>
+    </a>
+
+    <script>
+        // ========== DATA STORE ==========
+        let clientRequests = JSON.parse(localStorage.getItem('webIndiaRequests') || '[]');
+        let bellPanelOpen = false;
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            updateBellBadge();
+            renderRequests();
+
+            // Auto demo request (only first time)
+            if (!localStorage.getItem('webIndiaDemoAdded')) {
+                setTimeout(() => {
+                    addDemoRequests();
+                    localStorage.setItem('webIndiaDemoAdded', 'true');
+                }, 2000);
+            }
+        });
+
+        // ========== DEMO REQUESTS ==========
+        function addDemoRequests() {
+            const demos = [
+                { name: "Rahul Sharma", phone: "9876543210", type: "Business Website", desc: "Need a website for my clothing shop", time: new Date(Date.now() - 300000).toISOString() },
+                { name: "Priya Patel", phone: "8765432109", type: "Portfolio Website", desc: "Portfolio for my photography work", time: new Date(Date.now() - 120000).toISOString() }
+            ];
+            demos.forEach(d => clientRequests.unshift(d));
+            saveRequests();
+            updateBellBadge();
+            renderRequests();
+            // Ring bell
+            const bellBtn = document.getElementById('bellBtn');
+            bellBtn.querySelector('iconify-icon').classList.add('bell-ring');
+            setTimeout(() => bellBtn.querySelector('iconify-icon').classList.remove('bell-ring'), 800);
+        }
+
+        // ========== BELL PANEL ==========
+        function toggleBellPanel() {
+            bellPanelOpen = !bellPanelOpen;
+            const panel = document.getElementById('bellPanel');
+            if (bellPanelOpen) {
+                panel.style.display = 'block';
+                // Ring animation
+                const icon = document.getElementById('bellBtn').querySelector('iconify-icon');
+                icon.classList.add('bell-ring');
+                setTimeout(() => icon.classList.remove('bell-ring'), 800);
+            } else {
+                panel.style.display = 'none';
+            }
+        }
+
+        // Close bell panel on outside click
+        document.addEventListener('click', (e) => {
+            const panel = document.getElementById('bellPanel');
+            const bellBtn = document.getElementById('bellBtn');
+            if (bellPanelOpen && !panel.contains(e.target) && !bellBtn.contains(e.target)) {
+                bellPanelOpen = false;
+                panel.style.display = 'none';
+            }
+        });
+
+        // ========== REQUEST MODAL ==========
+        function openRequestModal() {
+            const modal = document.getElementById('requestModal');
+            const content = modal.querySelector('.modal-content');
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.classList.add('visible', 'opacity-100');
+            content.classList.remove('scale-95', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+            // Close bell panel
+            bellPanelOpen = false;
+            document.getElementById('bellPanel').style.display = 'none';
+        }
+
+        function closeRequestModal() {
+            const modal = document.getElementById('requestModal');
+            const content = modal.querySelector('.modal-content');
+            modal.classList.add('invisible', 'opacity-0');
+            modal.classList.remove('visible', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('requestModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('requestModal')) {
+                closeRequestModal();
+            }
+        });
+
+        // ========== SUBMIT REQUEST ==========
+        function submitRequest(e) {
+            e.preventDefault();
+            const name = document.getElementById('reqName').value.trim();
+            const phone = document.getElementById('reqPhone').value.trim();
+            const type = document.getElementById('reqType').value;
+            const desc = document.getElementById('reqDesc').value.trim();
+
+            if (!name || !phone || !type) return;
+
+            const request = {
+                id: Date.now(),
+                name,
+                phone,
+                type,
+                desc: desc || 'No description provided',
+                time: new Date().toISOString(),
+                status: 'new'
+            };
+
+            clientRequests.unshift(request);
+            saveRequests();
+            updateBellBadge();
+            renderRequests();
+
+            // Reset form
+            document.getElementById('requestForm').reset();
+            closeRequestModal();
+            showToast('Request submitted successfully!');
+
+            // Ring bell
+            const bellBtn = document.getElementById('bellBtn');
+            bellBtn.querySelector('iconify-icon').classList.add('bell-ring');
+            setTimeout(() => bellBtn.querySelector('iconify-icon').classList.remove('bell-ring'), 800);
+        }
+
+        // ========== CONTACT FORM ==========
+        function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const type = document.getElementById('contactType').value;
+            const msg = document.getElementById('contactMsg').value.trim();
+
+            // Also add to bell requests
+            const request = {
+                id: Date.now(),
+                name,
+                phone,
+                type: type || 'General Inquiry',
+                desc: msg || 'Contact form submission',
+                time: new Date().toISOString(),
+                status: 'new'
+            };
+            clientRequests.unshift(request);
+            saveRequests();
+            updateBellBadge();
+            renderRequests();
+
+            // Redirect to WhatsApp
+            const waMsg = `Hi Web India,%0A%0AName: ${name}%0APhone: ${phone}%0AType: ${type || 'General'}%0AMessage: ${msg || 'N/A'}`;
+            window.open(`https://wa.me/918000765448?text=${waMsg}`, '_blank');
+
+            document.getElementById('contactForm').reset();
+            showToast('Redirecting to WhatsApp...');
+
+            // Ring bell
+            const bellBtn = document.getElementById('bellBtn');
+            bellBtn.querySelector('iconify-icon').classList.add('bell-ring');
+            setTimeout(() => bellBtn.querySelector('iconify-icon').classList.remove('bell-ring'), 800);
+        }
+
+        // ========== RENDER REQUESTS ==========
+        function renderRequests() {
+            const list = document.getElementById('requestList');
+            const empty = document.getElementById('emptyState');
+
+            if (clientRequests.length === 0) {
+                list.innerHTML = '';
+                list.appendChild(createEmptyState());
+                return;
+            }
+
+            list.innerHTML = clientRequests.map((r, i) => {
+                const timeAgo = getTimeAgo(r.time);
+                const statusColor = r.status === 'new' ? 'bg-blue-500' : r.status === 'seen' ? 'bg-gold' : 'bg-green-500';
+                const statusText = r.status === 'new' ? 'New' : r.status === 'seen' ? 'Seen' : 'Done';
+                return `
+                    <div class="request-item px-5 py-4 border-b border-gray-50 cursor-pointer slide-up" style="animation-delay: ${i * 50}ms" onclick="toggleRequestStatus(${r.id})">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-sm font-medium truncate">${escapeHtml(r.name)}</span>
+                                    <span class="w-2 h-2 rounded-full ${statusColor} flex-shrink-0"></span>
+                                </div>
+                                <p class="text-xs text-gray-500 font-light truncate">${escapeHtml(r.type)} • ${escapeHtml(r.phone)}</p>
+                                <p class="text-[11px] text-gray-400 font-light mt-1 truncate">${escapeHtml(r.desc)}</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-[10px] text-gray-400">${timeAgo}</span>
+                                <div class="flex gap-1 mt-2">
+                                    <button onclick="event.stopPropagation(); deleteRequest(${r.id})" class="p-1 hover:bg-red-50 rounded transition-colors" title="Delete">
+                                        <iconify-icon icon="mdi:delete-outline" width="14" class="text-gray-300 hover:text-red-400"></iconify-icon>
+                                    </button>
+                                    <a href="https://wa.me/91${r.phone}?text=Hi%20${encodeURIComponent(r.name)}%2C%20regarding%20your%20${encodeURIComponent(r.type)}%20request" target="_blank" onclick="event.stopPropagation()" class="p-1 hover:bg-green-50 rounded transition-colors" title="Reply on WhatsApp">
+                                        <iconify-icon icon="mdi:whatsapp" width="14" class="text-gray-300 hover:text-green-500"></iconify-icon>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createEmptyState() {
+            const div = document.createElement('div');
+            div.id = 'emptyState';
+            div.className = 'px-5 py-10 text-center';
+            div.innerHTML = `
+                <iconify-icon icon="mdi:bell-off-outline" width="40" class="text-gray-300 mb-3"></iconify-icon>
+                <p class="text-sm text-gray-400 font-light">No new requests yet</p>
+                <p class="text-[11px] text-gray-300 mt-1">Client requests will appear here</p>
+            `;
+            return div;
+        }
+
+        // ========== REQUEST ACTIONS ==========
+        function toggleRequestStatus(id) {
+            const req = clientRequests.find(r => r.id === id);
+            if (!req) return;
+            const statuses = ['new', 'seen', 'done'];
+            const currentIndex = statuses.indexOf(req.status);
+            req.status = statuses[(currentIndex + 1) % statuses.length];
+            saveRequests();
+            updateBellBadge();
+            renderRequests();
+        }
+
+        function deleteRequest(id) {
+            clientRequests = clientRequests.filter(r => r.id !== id);
+            saveRequests();
+            updateBellBadge();
+            renderRequests();
+            showToast('Request deleted');
+        }
+
+        function clearAllRequests() {
+            if (clientRequests.length === 0) return;
+            if (confirm('Clear all requests?')) {
+                clientRequests = [];
+                saveRequests();
+                updateBellBadge();
+                renderRequests();
+                showToast('All requests cleared');
+            }
+        }
+
+        // ========== UTILITIES ==========
+        function saveRequests() {
+            localStorage.setItem('webIndiaRequests', JSON.stringify(clientRequests));
+        }
+
+        function updateBellBadge() {
+            const newCount = clientRequests.filter(r => r.status === 'new').length;
+            const badge = document.getElementById('bellBadge');
+            const panelCount = document.getElementById('panelCount');
+            badge.textContent = newCount;
+            panelCount.textContent = `${newCount} new`;
+            if (newCount === 0) {
+                badge.style.display = 'none';
+            } else {
+                badge.style.display = 'flex';
+                badge.classList.add('count-up');
+                setTimeout(() => badge.classList.remove('count-up'), 500);
+            }
+        }
+
+        function getTimeAgo(dateStr) {
+            const now = new Date();
+            const date = new Date(dateStr);
+            const diffMs = now - date;
+            const diffMin = Math.floor(diffMs / 60000);
+            const diffHr = Math.floor(diffMs / 3600000);
+            const diffDay = Math.floor(diffMs / 86400000);
+
+            if (diffMin < 1) return 'Just now';
+            if (diffMin < 60) return `${diffMin}m ago`;
+            if (diffHr < 24) return `${diffHr}h ago`;
+            if (diffDay < 7) return `${diffDay}d ago`;
+            return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // ========== MOBILE MENU ==========
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            if (menu.style.display === 'none' || menu.style.display === '') {
+                menu.style.display = 'flex';
+                icon.setAttribute('icon', 'mdi:close');
+            } else {
+                menu.style.display = 'none';
+                icon.setAttribute('icon', 'mdi:menu');
+            }
+        }
+
+        // ========== SCROLL NAV HIGHLIGHT ==========
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'services', 'portfolio', 'pricing', 'contact'];
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            let current = '';
+
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 120) current = id;
+                }
+            });
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-gray-500');
+                    link.classList.add('text-natural-900');
+                } else if (!link.classList.contains('btn-fill')) {
+                    link.classList.add('text-gray-500');
+                    link.classList.remove('text-natural-900');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
